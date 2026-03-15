@@ -115,35 +115,38 @@ export default function HeroSection() {
   }, []);
 
   // Determine description text based on scroll position / frame
-  const activeDescription = useMemo<Description>(() => {
-    if (frameIndex <= 20) {
+  const activeDescription = useMemo<Description | null>(() => {
+    // Show initial title when phone is first revealing
+    if (frameIndex >= 0 && frameIndex <= 20) {
       return {
         title: "iPhone 17",
         subtitle: "Beautifully crafted. Impossibly thin.",
       };
     }
-    if (frameIndex <= 50) {
+    // Show "Dynamic Island" only when front display is prominent
+    if (frameIndex >= 35 && frameIndex <= 55) {
       return {
         title: "Dynamic Island",
         subtitle: "A display that does more. 6.1-inch Super Retina XDR.",
       };
     }
-    if (frameIndex <= 80) {
+    // Show "Thinnest" only when the side angle is visible
+    if (frameIndex >= 70 && frameIndex <= 85) {
       return {
         title: "Thinnest iPhone Ever",
         subtitle: "An elegant design that fits perfectly in your hand.",
       };
     }
-    if (frameIndex <= 105) {
+    // Show "Camera" only when the back is prominently featured
+    if (frameIndex >= 95 && frameIndex <= 112) {
       return {
         title: "48MP Dual Fusion Camera",
         subtitle: "Pro-level photography. Effortless creativity.",
       };
     }
-    return {
-      title: "USB-C & Speakers",
-      subtitle: "Fast charging. Up to 50% in 20 minutes.",
-    };
+    
+    // Return null in-between to fade the text out when spinning between angles
+    return null;
   }, [frameIndex]);
 
   const isLoaded = imagesLoaded === TOTAL_FRAMES;
@@ -167,27 +170,33 @@ export default function HeroSection() {
       <div className="sticky top-0 w-full h-screen overflow-hidden bg-black">
         <canvas
           ref={canvasRef}
-          className="absolute inset-0 w-full h-full object-cover"
-          style={{ width: "100vw", height: "100vh" }}
+          className="absolute inset-0 w-full h-full object-cover transition-opacity duration-300"
+          style={{ 
+            width: "100vw", 
+            height: "100vh",
+            opacity: frameIndex > 115 ? 0 : 1 // Drop opacity at the very end for smooth transition
+          }}
         />
         
         {/* Overlay Text */}
         <div className="absolute inset-0 pointer-events-none flex flex-col justify-end pb-[10%] px-4 z-10 text-center text-white">
           <AnimatePresence mode="wait">
-            <motion.div
-              key={activeDescription.title}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              transition={{ duration: 0.5 }}
-            >
-              <h1 className="text-4xl md:text-6xl font-bold tracking-tight">
-                {activeDescription.title}
-              </h1>
-              <p className="text-lg md:text-xl text-white/70 mt-2">
-                {activeDescription.subtitle}
-              </p>
-            </motion.div>
+            {activeDescription && (
+              <motion.div
+                key={activeDescription.title}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -20 }}
+                transition={{ duration: 0.5 }}
+              >
+                <h1 className="text-4xl md:text-6xl font-bold tracking-tight">
+                  {activeDescription.title}
+                </h1>
+                <p className="text-lg md:text-xl text-white/70 mt-2">
+                  {activeDescription.subtitle}
+                </p>
+              </motion.div>
+            )}
           </AnimatePresence>
         </div>
       </div>

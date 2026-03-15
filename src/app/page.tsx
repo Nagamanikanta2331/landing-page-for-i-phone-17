@@ -1,10 +1,11 @@
-import Navbar from "@/components/Navbar";
-import HeroSection from "@/components/HeroSection";
-import FooterSection from "@/components/FooterSection";
+import Navbar from "../components/Navbar";
+import HeroSection from "../components/HeroSection";
+import FooterSection from "../components/FooterSection";
 import dynamic from "next/dynamic";
-import ScrollProgress from "@/components/ScrollProgress";
+import ScrollProgress from "../components/ScrollProgress";
 
-const ModelSection = dynamic(() => import("@/components/ModelSection"), {
+// Dynamic import for 3D model component to disable SSR
+const ModelSection = dynamic(() => import("../components/ModelSection"), {
   ssr: false,
   loading: () => (
     <div className="w-full h-[60vh] md:h-screen flex items-center justify-center bg-[#f5f5f7] dark:bg-black text-black dark:text-white">
