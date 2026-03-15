@@ -43,6 +43,6 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 
 
 - **Dynamic 3D Model Integration**: Includes an interactive 3D model of the iPhone 17 loaded via Three.js, optimized to strictly render on the client-side to overcome hydration locking and enhance visual performance.
-- **Scroll-Linked Image Sequences**: Features a fluid, high-performance scroll-linked visual introduction system where a sequence of pre-rendered frames animates relative to the user's scroll position.
+- **Scroll-Linked Image Sequences**: Features a fluid, high-performance scroll-linked visual introduction system where a sequence of pre-rendered frames animates relative to the user's scroll position. This is heavily optimized using `requestAnimationFrame` and smart HTML5 Canvas re-rendering to prevent stuttering and lag.
 - **Hydration Resilient**: Incorporates deep UI component resilience to Next.js SSR and strict mode hydration lifecycle rendering, dynamically mitigating UI serialization mismatches.
 - **Smooth Navigation and Anchoring**: Context-aware routing and navigation. Deep-linking back anchor states.

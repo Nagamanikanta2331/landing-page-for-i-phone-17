@@ -129,8 +129,22 @@ export default function HeroSection() {
       const img = getBestAvailableFrame(index);
       if (!img) return;
 
+      const dpr = window.devicePixelRatio || 1;
       const viewportWidth = window.innerWidth;
       const viewportHeight = window.innerHeight;
+      const expectedWidth = Math.round(viewportWidth * dpr);
+      const expectedHeight = Math.round(viewportHeight * dpr);
+
+      // Only resize the canvas if the dimensions have actually changed
+      // Changing canvas width/height clears it and is an expensive operation
+      if (canvas.width !== expectedWidth || canvas.height !== expectedHeight) {
+        canvas.width = expectedWidth;
+        canvas.height = expectedHeight;
+        canvas.style.width = `${viewportWidth}px`;
+        canvas.style.height = `${viewportHeight}px`;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
       const hRatio = viewportWidth / img.width;
       const vRatio = viewportHeight / img.height;
       const ratio = Math.max(hRatio, vRatio);
@@ -143,40 +157,41 @@ export default function HeroSection() {
       ctx.drawImage(img, offsetX, offsetY, drawWidth, drawHeight);
     };
 
-    const setCanvasSize = () => {
-      const dpr = window.devicePixelRatio || 1;
-      const viewportWidth = window.innerWidth;
-      const viewportHeight = window.innerHeight;
+    renderFrame(frameIndex);
+  }, [frameIndex, processedFrames, windowHeight]);
 
-      canvas.width = Math.round(viewportWidth * dpr);
-      canvas.height = Math.round(viewportHeight * dpr);
-      canvas.style.width = `${viewportWidth}px`;
-      canvas.style.height = `${viewportHeight}px`;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-      renderFrame(frameIndex);
-    };
-
-    setCanvasSize();
-    window.addEventListener("resize", setCanvasSize);
-
-    return () => window.removeEventListener("resize", setCanvasSize);
-  }, [frameIndex, processedFrames]);
-
+  // Optimize scroll rendering by using requestAnimationFrame
   useEffect(() => {
+    let ticking = false;
+
     const handleScroll = () => {
-      if (!scrollContainerRef.current) return;
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          if (!scrollContainerRef.current) {
+            ticking = false;
+            return;
+          }
 
-      const rect = scrollContainerRef.current.getBoundingClientRect();
-      const topOffset = -rect.top;
+          const rect = scrollContainerRef.current.getBoundingClientRect();
+          const topOffset = -rect.top;
 
-      if (topOffset <= 0) {
-        setFrameIndex(0);
-        return;
+          let newIndex = 0;
+          if (topOffset > 0) {
+            const calculatedIndex = Math.floor(topOffset / SCROLL_PER_FRAME);
+            newIndex = Math.min(TOTAL_FRAMES - 1, Math.max(0, calculatedIndex));
+          }
+          
+          setFrameIndex((prevIndex) => {
+            if (prevIndex !== newIndex) {
+              return newIndex;
+            }
+            return prevIndex;
+          });
+          
+          ticking = false;
+        });
+        ticking = true;
       }
-
-      const calculatedIndex = Math.floor(topOffset / SCROLL_PER_FRAME);
-      setFrameIndex(Math.min(TOTAL_FRAMES - 1, Math.max(0, calculatedIndex)));
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
