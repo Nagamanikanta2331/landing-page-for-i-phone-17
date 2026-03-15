@@ -40,7 +40,7 @@ export default function Navbar({ alwaysShow = false }: { alwaysShow?: boolean })
 
   return (
     <>
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .navbar-glass {
           background: linear-gradient(135deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.06) 50%, rgba(255, 255, 255, 0.12) 100%);
           backdrop-filter: blur(40px) saturate(180%) brightness(110%);
@@ -69,16 +69,16 @@ export default function Navbar({ alwaysShow = false }: { alwaysShow?: boolean })
         }
 
         .navbar-glass:hover {
-          box-shadow: 
+          box-shadow:
             0 8px 32px rgba(0, 0, 0, 0.12),
             0 2px 8px rgba(0, 0, 0, 0.08),
             inset 0 1px 0 rgba(255, 255, 255, 0.4),
             inset 0 -1px 0 rgba(255, 255, 255, 0.1),
             inset 0 0 0 1px rgba(255,255,255,0.5);
         }
-        
+
         html:not(.dark) .navbar-glass:hover {
-          box-shadow: 
+          box-shadow:
             0 8px 32px rgba(0, 0, 0, 0.08),
             inset 0 1px 0 rgba(255, 255, 255, 0.9),
             inset 0 0 0 1px rgba(255,255,255,0.7);
@@ -135,7 +135,7 @@ export default function Navbar({ alwaysShow = false }: { alwaysShow?: boolean })
             background-position: 200% center;
           }
         }
-        
+
         .order-button-wrapper {
           border-radius: 9999px;
           padding: 8px 20px;
@@ -151,7 +151,7 @@ export default function Navbar({ alwaysShow = false }: { alwaysShow?: boolean })
           background: linear-gradient(135deg, #007AFF 0%, #5856D6 50%, #AF52DE 100%);
           background-size: 200% 200%;
         }
-        
+
         .order-button-wrapper::before {
           content: '';
           position: absolute;
@@ -164,12 +164,12 @@ export default function Navbar({ alwaysShow = false }: { alwaysShow?: boolean })
           transition: left 0.6s ease;
           pointer-events: none;
         }
-        
+
         .order-button-wrapper:hover {
           background-position: 100% 50%;
           box-shadow: 0 0 20px rgba(88, 86, 214, 0.6), 0 0 40px rgba(88, 86, 214, 0.2);
         }
-        
+
         .order-button-wrapper:hover::before {
           left: 125%;
         }
@@ -178,12 +178,12 @@ export default function Navbar({ alwaysShow = false }: { alwaysShow?: boolean })
           0%, 100% { box-shadow: 0 0 8px rgba(88,86,214,0.3); }
           50% { box-shadow: 0 0 16px rgba(88,86,214,0.6); }
         }
-        
+
         .navbar-glass:hover .order-button-pulse-wrapper {
           animation: subtle-pulse 2s ease-in-out infinite;
           border-radius: 9999px;
         }
-      `}</style>
+      `}} />
       <div className="fixed top-[20px] left-1/2 -translate-x-1/2 z-50 pointer-events-none w-fit">
         <AnimatePresence>
           {showNav && (

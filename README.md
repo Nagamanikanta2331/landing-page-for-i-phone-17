@@ -41,3 +41,8 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 
 - **Dedicated Order Page**: A fully animated and responsive dedicated order page for the iPhone 17 (located at `/order`), featuring dynamic product visuals, color variations, storage tier selections, quantity toggles, and seamless animations powered by Framer Motion. Color parameters can be pre-filled via URL query parameters like `/order?color=green`.
 
+
+- **Dynamic 3D Model Integration**: Includes an interactive 3D model of the iPhone 17 loaded via Three.js, optimized to strictly render on the client-side to overcome hydration locking and enhance visual performance.
+- **Scroll-Linked Image Sequences**: Features a fluid, high-performance scroll-linked visual introduction system where a sequence of pre-rendered frames animates relative to the user's scroll position.
+- **Hydration Resilient**: Incorporates deep UI component resilience to Next.js SSR and strict mode hydration lifecycle rendering, dynamically mitigating UI serialization mismatches.
+- **Smooth Navigation and Anchoring**: Context-aware routing and navigation. Deep-linking back anchor states.
