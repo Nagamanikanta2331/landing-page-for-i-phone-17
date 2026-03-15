@@ -113,20 +113,19 @@ function OrderPageContent() {
 
           {/* R: Order Form */}
           <div className="flex flex-col pt-4 lg:pt-16">
-            <button
-              onClick={() => router.push("/#footer")}
-              className="text-sm text-black/60 dark:text-white/60 hover:text-black dark:hover:text-white flex items-center gap-1 w-fit mb-6 transition-colors"
-            >
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M19 12H5M12 19l-7-7 7-7"/>
-              </svg>
-              Back
-            </button>
-
-            <h1 className="text-4xl font-bold tracking-tight mb-1">
-              Order iPhone 17
-            </h1>
-            <p className="text-sm text-black/50 dark:text-white/50 mb-10">
+              <a
+                href="/#footer"
+                className="text-sm text-black/60 dark:text-white/60 hover:text-black dark:hover:text-white flex items-center gap-1 w-fit mb-6 transition-colors"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M19 12H5M12 19l-7-7 7-7"/>
+                </svg>
+                Back
+              </a>
+              <h1 className="text-4xl font-bold tracking-tight mb-1">
+                Order iPhone 17
+              </h1>
+              <p className="text-sm text-black/50 dark:text-white/50 mb-10">
               Free delivery. Free returns.
             </p>
 

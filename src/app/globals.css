@@ -1,4 +1,4 @@
-﻿@tailwind base;
+@tailwind base;
 @tailwind components;
 @tailwind utilities;
 
@@ -37,3 +37,9 @@ body {
 .animate-fade-in-up {
   animation: fade-in-up 0.8s ease-out forwards;
 }
+
+
+
+
+/* Hide Next.js Popups */
+#nextjs-portal, [data-nextjs-toast] { display: none !important; }
