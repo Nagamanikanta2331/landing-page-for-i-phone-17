@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 export default function FooterSection() {
   const specs = [
@@ -21,12 +22,12 @@ export default function FooterSection() {
   ];
 
   const colors = [
-    { label: "Black", file: "black_Iphone-17.png" },
-    { label: "Gray", file: "gray_Iphone-17.png" },
-    { label: "Green", file: "green_Iphone-17.png" },
-    { label: "Purple", file: "purple_Iphone-17.png" },
-    { label: "Sky Blue", file: "sky_blue_Iphone-17.png" },
-    { label: "White", file: "white_Iphone-17.png" },
+    { label: "Black", file: "black_Iphone-17.png", param: "black" },
+    { label: "Gray", file: "gray_Iphone-17.png", param: "gray" },
+    { label: "Green", file: "green_Iphone-17.png", param: "green" },
+    { label: "Purple", file: "purple_Iphone-17.png", param: "purple" },
+    { label: "Sky Blue", file: "sky_blue_Iphone-17.png", param: "sky_blue" },
+    { label: "White", file: "white_Iphone-17.png", param: "white" },
   ];
 
   return (
@@ -61,9 +62,10 @@ export default function FooterSection() {
           
           <div className="w-full grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6 md:gap-4 justify-items-center">
             {colors.map((color, idx) => (
-              <div
+              <Link
+                href={`/order?color=${color.param}`}
                 key={idx}
-                className="flex flex-col items-center gap-4 group w-full"
+                className="flex flex-col items-center gap-4 group w-full cursor-pointer"
               >
                 <div className="relative w-full max-w-[160px] aspect-[1/2.1] drop-shadow-xl overflow-hidden rounded-2xl">
                   <Image
@@ -77,7 +79,7 @@ export default function FooterSection() {
                 <span className="text-sm text-center font-medium mt-2">
                   {color.label}
                 </span>
-              </div>
+              </Link>
             ))}
           </div>
         </div>

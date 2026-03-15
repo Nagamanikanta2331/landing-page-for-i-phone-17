@@ -2,17 +2,18 @@
 
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import OrderModal from "./OrderModal";
+import { useRouter } from "next/navigation";
 
 const SHOW_NAV_THRESHOLD = 4750; // Shows up almost exactly as the 3D model appears
 
-export default function Navbar() {
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [showNav, setShowNav] = useState(false);
+export default function Navbar({ alwaysShow = false }: { alwaysShow?: boolean }) {
+  const router = useRouter();
+  const [showNav, setShowNav] = useState(alwaysShow);
   
   const navRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
+    if (alwaysShow) return;
     const handleScroll = () => {
       setShowNav(window.scrollY > SHOW_NAV_THRESHOLD);
     };
@@ -21,7 +22,7 @@ export default function Navbar() {
     handleScroll(); // Initial check
     
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  }, [alwaysShow]);
 
   useEffect(() => {
     const nav = navRef.current;
@@ -193,7 +194,7 @@ export default function Navbar() {
         <AnimatePresence>
           {showNav && (
             <motion.nav
-              ref={navRef as any}
+              ref={navRef as React.RefObject<HTMLElement>}
               initial={{ opacity: 0, y: -20 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
@@ -210,7 +211,7 @@ export default function Navbar() {
                 <motion.button
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.97 }}
-                  onClick={() => setIsModalOpen(true)}
+                  onClick={() => router.push('/order')}
                   className="order-button-wrapper whitespace-nowrap"
                 >
                   Order
@@ -220,8 +221,6 @@ export default function Navbar() {
           )}
         </AnimatePresence>
       </div>
-
-      <OrderModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
     </>
   );
 }
