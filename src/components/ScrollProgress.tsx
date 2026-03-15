@@ -1,8 +1,10 @@
 "use client";
 
 import { motion, useScroll, useSpring } from "framer-motion";
+import { useEffect, useState } from "react";
 
 export default function ScrollProgress() {
+  const [mounted, setMounted] = useState(false);
   const { scrollYProgress } = useScroll();
   
   // Add a spring physics effect for smoother interpolation
@@ -11,6 +13,12 @@ export default function ScrollProgress() {
     damping: 30,
     restDelta: 0.001
   });
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  if (!mounted) return null;
 
   return (
     <motion.div

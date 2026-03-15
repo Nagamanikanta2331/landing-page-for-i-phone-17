@@ -1,9 +1,9 @@
 "use client";
 
-import { useState, useEffect, Suspense } from "react";
+import { useState, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Image from "next/image";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import Navbar from "@/components/Navbar";
 
 type iPhoneColor = "black" | "gray" | "green" | "purple" | "sky_blue" | "white";
@@ -27,17 +27,15 @@ function OrderPageContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   
-  const [selectedColor, setSelectedColor] = useState<iPhoneColor>("black");
+  const initialColorParam = searchParams.get("color");
+  const initialColor = COLORS.some((c) => c.id === initialColorParam) 
+    ? (initialColorParam as iPhoneColor) 
+    : "black";
+
+  const [selectedColor, setSelectedColor] = useState<iPhoneColor>(initialColor);
   const [selectedStorage, setSelectedStorage] = useState<StorageTier>("256GB");
   const [quantity, setQuantity] = useState(1);
   const [isSuccess, setIsSuccess] = useState(false);
-
-  useEffect(() => {
-    const colorParam = searchParams.get("color");
-    if (colorParam && COLORS.some((c) => c.id === colorParam)) {
-      setSelectedColor(colorParam as iPhoneColor);
-    }
-  }, [searchParams]);
 
   const currentColor = COLORS.find((c) => c.id === selectedColor)!;
   const totalPrice = STORAGE_PRICES[selectedStorage] * quantity;
@@ -67,30 +65,39 @@ function OrderPageContent() {
           {/* L: Product Visual */}
           <div className="flex flex-col items-center justify-center relative min-h-[50vh] lg:min-h-[70vh]">
             <div className="relative w-full max-w-sm aspect-[1/2] lg:aspect-[3/4]">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={selectedColor}
-                  initial={{ opacity: 0, scale: 0.92, x: -20 }}
-                  animate={{ opacity: 1, scale: 1, x: 0 }}
-                  exit={{ opacity: 0, scale: 0.92, x: 20 }}
-                  transition={{ type: "spring", stiffness: 300, damping: 30 }}
-                  className="absolute inset-0 z-10 block"
-                >
+              {COLORS.map((c) => {
+                const isSelected = selectedColor === c.id;
+                return (
                   <motion.div
-                    animate={{ y: [-12, 12, -12] }}
-                    transition={{ repeat: Infinity, duration: 3, ease: "easeInOut" }}
-                    className="w-full h-full relative"
+                    key={c.id}
+                    initial={false}
+                    animate={{
+                      opacity: isSelected ? 1 : 0,
+                      scale: isSelected ? 1 : 0.95,
+                      zIndex: isSelected ? 10 : 0,
+                      pointerEvents: isSelected ? "auto" : "none",
+                    }}
+                    transition={{ type: "spring", stiffness: 300, damping: 30 }}
+                    className="absolute inset-0 block"
                   >
-                    <Image
-                      src={`/different-colors/${currentColor.id}_Iphone-17.png`}
-                      alt={`iPhone 17 in ${currentColor.label}`}
-                      fill
-                      className="object-contain"
-                      priority
-                    />
+                    <motion.div
+                      animate={isSelected ? { y: [-12, 12, -12] } : { y: 0 }}
+                      transition={{ repeat: Infinity, duration: 3, ease: "easeInOut" }}
+                      className="w-full h-full relative"
+                    >
+                      <Image
+                        src={`/different-colors/${c.id}_Iphone-17.png`}
+                        alt={`iPhone 17 in ${c.label}`}
+                        fill
+                        className="object-contain"
+                        priority={isSelected}
+                        sizes="(max-width: 768px) 100vw, 50vw"
+                        unoptimized
+                      />
+                    </motion.div>
                   </motion.div>
-                </motion.div>
-              </AnimatePresence>
+                );
+              })}
 
               {/* Enhanced Soft Glow under phone */}
               <div 
@@ -107,7 +114,7 @@ function OrderPageContent() {
           {/* R: Order Form */}
           <div className="flex flex-col pt-4 lg:pt-16">
             <button
-              onClick={() => router.back()}
+              onClick={() => router.push("/#footer")}
               className="text-sm text-black/60 dark:text-white/60 hover:text-black dark:hover:text-white flex items-center gap-1 w-fit mb-6 transition-colors"
             >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

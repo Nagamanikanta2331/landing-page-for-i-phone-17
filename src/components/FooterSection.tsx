@@ -1,7 +1,11 @@
+"use client";
+
 import Image from "next/image";
-import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 export default function FooterSection() {
+  const router = useRouter();
+
   const specs = [
     {
       title: "A19 Chip",
@@ -21,17 +25,26 @@ export default function FooterSection() {
     },
   ];
 
+  const colorMap: Record<string, string> = {
+    'black_Iphone-17.png': 'black',
+    'gray_Iphone-17.png': 'gray',
+    'green_Iphone-17.png': 'green',
+    'purple_Iphone-17.png': 'purple',
+    'sky_blue_Iphone-17.png': 'sky_blue',
+    'white_Iphone-17.png': 'white',
+  };
+
   const colors = [
-    { label: "Black", file: "black_Iphone-17.png", param: "black" },
-    { label: "Gray", file: "gray_Iphone-17.png", param: "gray" },
-    { label: "Green", file: "green_Iphone-17.png", param: "green" },
-    { label: "Purple", file: "purple_Iphone-17.png", param: "purple" },
-    { label: "Sky Blue", file: "sky_blue_Iphone-17.png", param: "sky_blue" },
-    { label: "White", file: "white_Iphone-17.png", param: "white" },
+    { label: "Black", file: "black_Iphone-17.png", glow: "rgba(100,100,100,0.3)" },
+    { label: "Gray", file: "gray_Iphone-17.png", glow: "rgba(142,142,147,0.3)" },
+    { label: "Green", file: "green_Iphone-17.png", glow: "rgba(52,199,89,0.3)" },
+    { label: "Purple", file: "purple_Iphone-17.png", glow: "rgba(175,82,222,0.3)" },
+    { label: "Sky Blue", file: "sky_blue_Iphone-17.png", glow: "rgba(50,173,230,0.3)" },
+    { label: "White", file: "white_Iphone-17.png", glow: "rgba(200,200,200,0.3)" },
   ];
 
   return (
-    <section className="w-full bg-[#f5f5f7] dark:bg-[#000000] text-black dark:text-white pt-24 pb-8 px-6 md:px-12 flex flex-col items-center">
+    <section id="footer" className="w-full bg-[#f5f5f7] dark:bg-[#000000] text-black dark:text-white pt-24 pb-8 px-6 md:px-12 flex flex-col items-center">
       {/* Target inner width for layout */}
       <div className="w-full max-w-6xl flex flex-col">
         {/* Section 1 - Key Specs Grid */}
@@ -62,24 +75,37 @@ export default function FooterSection() {
           
           <div className="w-full grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6 md:gap-4 justify-items-center">
             {colors.map((color, idx) => (
-              <Link
-                href={`/order?color=${color.param}`}
+              <div
+                onClick={() => router.push(`/order?color=${colorMap[color.file]}`)}
                 key={idx}
-                className="flex flex-col items-center gap-4 group w-full cursor-pointer"
+                className="flex flex-col items-center gap-4 group w-full cursor-pointer relative"
               >
-                <div className="relative w-full max-w-[160px] aspect-[1/2.1] drop-shadow-xl overflow-hidden rounded-2xl">
+                <div className="relative w-full max-w-[160px] aspect-[1/2.1] drop-shadow-xl overflow-visible rounded-2xl flex justify-center">
+                  {/* Glow effect */}
+                  <div 
+                    className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-[70%] h-[20px] blur-xl rounded-full transition-opacity duration-300 opacity-0 group-hover:opacity-100 z-0"
+                    style={{ backgroundColor: color.glow }}
+                  />
+
                   <Image
                     src={`/different-colors/${color.file}`}
                     alt={`${color.label} iPhone 17`}
-                    fill
-                    className="object-contain transition-transform duration-300 group-hover:scale-105"
-                    sizes="(max-width: 768px) 50vw, 200px"
+                    width={320}
+                    height={672}
+                    className="z-10 h-auto w-full object-contain transition-transform duration-300 group-hover:scale-105"
+                    sizes="(max-width: 768px) 40vw, 160px"
+                    unoptimized
                   />
+
+                  {/* Hover pill */}
+                  <div className="absolute bottom-2 left-1/2 -translate-x-1/2 bg-white/90 dark:bg-black/80 text-black dark:text-white rounded-full px-3 py-1 text-xs font-medium opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-250 ease-in-out z-20 whitespace-nowrap shadow-lg">
+                    Order in {color.label}
+                  </div>
                 </div>
                 <span className="text-sm text-center font-medium mt-2">
                   {color.label}
                 </span>
-              </Link>
+              </div>
             ))}
           </div>
         </div>

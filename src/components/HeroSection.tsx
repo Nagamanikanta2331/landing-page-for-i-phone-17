@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, useMemo } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
 const TOTAL_FRAMES = 120;
@@ -12,33 +12,91 @@ interface Description {
   subtitle: string;
 }
 
+function getActiveDescription(frameIndex: number): Description | null {
+  if (frameIndex >= 0 && frameIndex <= 20) {
+    return {
+      title: "iPhone 17",
+      subtitle: "Beautifully crafted. Impossibly thin.",
+    };
+  }
+
+  if (frameIndex >= 35 && frameIndex <= 55) {
+    return {
+      title: "Dynamic Island",
+      subtitle: "A display that does more. 6.1-inch Super Retina XDR.",
+    };
+  }
+
+  if (frameIndex >= 70 && frameIndex <= 85) {
+    return {
+      title: "Thinnest iPhone Ever",
+      subtitle: "An elegant design that fits perfectly in your hand.",
+    };
+  }
+
+  if (frameIndex >= 95 && frameIndex <= 112) {
+    return {
+      title: "48MP Dual Fusion Camera",
+      subtitle: "Pro-level photography. Effortless creativity.",
+    };
+  }
+
+  return null;
+}
+
 export default function HeroSection() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const imagesRef = useRef<HTMLImageElement[]>([]);
-  const [imagesLoaded, setImagesLoaded] = useState(0);
+  const [processedFrames, setProcessedFrames] = useState(0);
   const [frameIndex, setFrameIndex] = useState(0);
+  const [windowHeight, setWindowHeight] = useState(0);
+  const [isClient, setIsClient] = useState(false);
+  const [heroReady, setHeroReady] = useState(false);
 
-  // Preload images
+  useEffect(() => {
+    setIsClient(true);
+    setWindowHeight(window.innerHeight);
+
+    const handleResize = () => setWindowHeight(window.innerHeight);
+    window.addEventListener("resize", handleResize);
+
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
   useEffect(() => {
     const images: HTMLImageElement[] = [];
-    let loadedCount = 0;
+    const settledFrames = new Set<number>();
+
+    const markFrameProcessed = (index: number, didLoad: boolean) => {
+      if (settledFrames.has(index)) return;
+
+      settledFrames.add(index);
+      setProcessedFrames(settledFrames.size);
+
+      if (didLoad && index === 0) {
+        setHeroReady(true);
+      }
+    };
 
     for (let i = 1; i <= TOTAL_FRAMES; i++) {
       const img = new Image();
+      const frameIndex = i - 1;
       const paddedIndex = i.toString().padStart(3, "0");
+      img.onload = () => markFrameProcessed(frameIndex, true);
+      img.onerror = () => markFrameProcessed(frameIndex, false);
       img.src = `/Header_Animation/ezgif-frame-${paddedIndex}.jpg`;
-      img.onload = () => {
-        loadedCount++;
-        setImagesLoaded(loadedCount);
-      };
+
+      if (img.complete && img.naturalWidth > 0) {
+        markFrameProcessed(frameIndex, true);
+      }
+
       images.push(img);
     }
 
     imagesRef.current = images;
   }, []);
 
-  // Set up canvas and render frame
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -46,58 +104,72 @@ export default function HeroSection() {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    // Adjust canvas resolution for retina displays
-    const setCanvasSize = () => {
-      canvas.width = window.innerWidth * window.devicePixelRatio;
-      canvas.height = window.innerHeight * window.devicePixelRatio;
-      ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
-      renderFrame(frameIndex);
+    const getBestAvailableFrame = (index: number) => {
+      const exactMatch = imagesRef.current[index];
+      if (exactMatch?.complete && exactMatch.naturalWidth > 0) {
+        return exactMatch;
+      }
+
+      for (let offset = 1; offset < TOTAL_FRAMES; offset += 1) {
+        const previous = imagesRef.current[index - offset];
+        if (previous?.complete && previous.naturalWidth > 0) {
+          return previous;
+        }
+
+        const next = imagesRef.current[index + offset];
+        if (next?.complete && next.naturalWidth > 0) {
+          return next;
+        }
+      }
+
+      return null;
     };
 
     const renderFrame = (index: number) => {
-      if (imagesRef.current.length === 0 || !imagesRef.current[index]) return;
-      
-      const img = imagesRef.current[index];
-      if (!img.complete) return;
+      const img = getBestAvailableFrame(index);
+      if (!img) return;
 
-      // Object fit cover logic
-      const hRatio = window.innerWidth / img.width;
-      const vRatio = window.innerHeight / img.height;
+      const viewportWidth = window.innerWidth;
+      const viewportHeight = window.innerHeight;
+      const hRatio = viewportWidth / img.width;
+      const vRatio = viewportHeight / img.height;
       const ratio = Math.max(hRatio, vRatio);
-      const centerShift_x = (window.innerWidth - img.width * ratio) / 2;
-      const centerShift_y = (window.innerHeight - img.height * ratio) / 2;
+      const drawWidth = img.width * ratio;
+      const drawHeight = img.height * ratio;
+      const offsetX = (viewportWidth - drawWidth) / 2;
+      const offsetY = (viewportHeight - drawHeight) / 2;
 
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.drawImage(
-        img,
-        0,
-        0,
-        img.width,
-        img.height,
-        centerShift_x,
-        centerShift_y,
-        img.width * ratio,
-        img.height * ratio
-      );
+      ctx.clearRect(0, 0, viewportWidth, viewportHeight);
+      ctx.drawImage(img, offsetX, offsetY, drawWidth, drawHeight);
+    };
+
+    const setCanvasSize = () => {
+      const dpr = window.devicePixelRatio || 1;
+      const viewportWidth = window.innerWidth;
+      const viewportHeight = window.innerHeight;
+
+      canvas.width = Math.round(viewportWidth * dpr);
+      canvas.height = Math.round(viewportHeight * dpr);
+      canvas.style.width = `${viewportWidth}px`;
+      canvas.style.height = `${viewportHeight}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      renderFrame(frameIndex);
     };
 
     setCanvasSize();
     window.addEventListener("resize", setCanvasSize);
 
     return () => window.removeEventListener("resize", setCanvasSize);
-  }, [imagesLoaded, frameIndex]);
+  }, [frameIndex, processedFrames]);
 
-  // Handle scroll logic
   useEffect(() => {
     const handleScroll = () => {
       if (!scrollContainerRef.current) return;
-      
-      // Get the bounding rect of the scroll container to calculate position relative to viewport
+
       const rect = scrollContainerRef.current.getBoundingClientRect();
       const topOffset = -rect.top;
-      
-      // Calculate active frame based on intersection with viewport
-      // If we are at the top of the container or above it, frame is 0
+
       if (topOffset <= 0) {
         setFrameIndex(0);
         return;
@@ -108,78 +180,50 @@ export default function HeroSection() {
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
-    // Initial check
     handleScroll();
 
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Determine description text based on scroll position / frame
-  const activeDescription = useMemo<Description | null>(() => {
-    // Show initial title when phone is first revealing
-    if (frameIndex >= 0 && frameIndex <= 20) {
-      return {
-        title: "iPhone 17",
-        subtitle: "Beautifully crafted. Impossibly thin.",
-      };
-    }
-    // Show "Dynamic Island" only when front display is prominent
-    if (frameIndex >= 35 && frameIndex <= 55) {
-      return {
-        title: "Dynamic Island",
-        subtitle: "A display that does more. 6.1-inch Super Retina XDR.",
-      };
-    }
-    // Show "Thinnest" only when the side angle is visible
-    if (frameIndex >= 70 && frameIndex <= 85) {
-      return {
-        title: "Thinnest iPhone Ever",
-        subtitle: "An elegant design that fits perfectly in your hand.",
-      };
-    }
-    // Show "Camera" only when the back is prominently featured
-    if (frameIndex >= 95 && frameIndex <= 112) {
-      return {
-        title: "48MP Dual Fusion Camera",
-        subtitle: "Pro-level photography. Effortless creativity.",
-      };
-    }
-    
-    // Return null in-between to fade the text out when spinning between angles
-    return null;
-  }, [frameIndex]);
-
-  const isLoaded = imagesLoaded === TOTAL_FRAMES;
+  const activeDescription = getActiveDescription(frameIndex);
+  const isLoaded = isClient && heroReady;
 
   if (!isLoaded) {
     return (
-      <div className="w-full h-screen flex flex-col items-center justify-center bg-black text-white">
-        <div className="w-12 h-12 border-4 border-white/20 border-t-white rounded-full animate-spin mb-4" />
-        <p className="text-sm text-white/50 animate-pulse">Loading Experience...</p>
-      </div>
+      <section className="relative flex min-h-screen w-full items-center justify-center overflow-hidden bg-black px-6 text-white">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(160,180,255,0.18),_transparent_45%),linear-gradient(180deg,_rgba(255,255,255,0.06),_transparent_32%)]" />
+        <div className="relative z-10 flex flex-col items-center gap-4 text-center">
+          <div className="h-12 w-12 animate-spin rounded-full border-4 border-white/20 border-t-white" />
+          <p className="text-sm uppercase tracking-[0.3em] text-white/50">
+            Loading Experience...
+          </p>
+        </div>
+      </section>
     );
+  }
+
+  if (!windowHeight) {
+    return <section className="min-h-screen w-full bg-black" />;
   }
 
   return (
     <div
       ref={scrollContainerRef}
       className="relative w-full"
-      style={{ height: `${SCROLL_HEIGHT + window.innerHeight}px` }}
+      style={{ height: `${SCROLL_HEIGHT + windowHeight}px` }}
     >
-      {/* Sticky container that stays fixed while wrapping container scrolls */}
-      <div className="sticky top-0 w-full h-screen overflow-hidden bg-black">
+      <div className="sticky top-0 h-screen w-full overflow-hidden bg-black">
         <canvas
           ref={canvasRef}
-          className="absolute inset-0 w-full h-full object-cover transition-opacity duration-300"
-          style={{ 
-            width: "100vw", 
+          className="absolute inset-0 h-full w-full object-cover transition-opacity duration-300"
+          style={{
+            width: "100vw",
             height: "100vh",
-            opacity: frameIndex > 115 ? 0 : 1 // Drop opacity at the very end for smooth transition
+            opacity: frameIndex > 115 ? 0 : 1,
           }}
         />
-        
-        {/* Overlay Text */}
-        <div className="absolute inset-0 pointer-events-none flex flex-col justify-end pb-[10%] px-4 z-10 text-center text-white">
+
+        <div className="absolute inset-0 z-10 flex flex-col justify-end px-4 pb-[10%] text-center text-white pointer-events-none">
           <AnimatePresence mode="wait">
             {activeDescription && (
               <motion.div
@@ -189,10 +233,10 @@ export default function HeroSection() {
                 exit={{ opacity: 0, y: -20 }}
                 transition={{ duration: 0.5 }}
               >
-                <h1 className="text-4xl md:text-6xl font-bold tracking-tight">
+                <h1 className="text-4xl font-bold tracking-tight md:text-6xl">
                   {activeDescription.title}
                 </h1>
-                <p className="text-lg md:text-xl text-white/70 mt-2">
+                <p className="mt-2 text-lg text-white/70 md:text-xl">
                   {activeDescription.subtitle}
                 </p>
               </motion.div>

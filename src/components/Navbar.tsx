@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useRouter } from "next/navigation";
 
@@ -9,8 +9,6 @@ const SHOW_NAV_THRESHOLD = 4750; // Shows up almost exactly as the 3D model appe
 export default function Navbar({ alwaysShow = false }: { alwaysShow?: boolean }) {
   const router = useRouter();
   const [showNav, setShowNav] = useState(alwaysShow);
-  
-  const navRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     if (alwaysShow) return;
@@ -25,7 +23,7 @@ export default function Navbar({ alwaysShow = false }: { alwaysShow?: boolean })
   }, [alwaysShow]);
 
   useEffect(() => {
-    const nav = navRef.current;
+    const nav = document.getElementById("navbar-nav");
     if (!nav) return;
     
     const setMousePos = (e: MouseEvent) => {
@@ -62,10 +60,6 @@ export default function Navbar({ alwaysShow = false }: { alwaysShow?: boolean })
           overflow: hidden;
         }
 
-        html.dark .navbar-glass {
-          /* Implicit dark mode defaults */
-        }
-        
         html:not(.dark) .navbar-glass {
           background: linear-gradient(135deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.25) 50%, rgba(255, 255, 255, 0.45) 100%);
           border: 1px solid rgba(255, 255, 255, 0.7);
@@ -194,7 +188,7 @@ export default function Navbar({ alwaysShow = false }: { alwaysShow?: boolean })
         <AnimatePresence>
           {showNav && (
             <motion.nav
-              ref={navRef as React.RefObject<HTMLElement>}
+              id="navbar-nav"
               initial={{ opacity: 0, y: -20 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}

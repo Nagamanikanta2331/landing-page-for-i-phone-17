@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"
+    />
+    <link
+      rel="stylesheet"
+      href="/_next/static/css/app/layout.css?v=1773574344556"
+      data-precedence="next_static/css/app/layout.css"
+    />
+    <link
+      rel="preload"
+      as="script"
+      fetchpriority="low"
+      href="/_next/static/chunks/webpack.js?v=1773574344556"
+    />
+    <script
+      src="/_next/static/chunks/main-app.js?v=1773574344556"
+      async=""
+    ></script>
+    <script src="/_next/static/chunks/app-pages-internals.js" async=""></script>
+    <script src="/_next/static/chunks/app/page.js" async=""></script>
+    <script src="/_next/static/chunks/app/layout.js" async=""></script>
+    <title>I-PHONE Project</title>
+    <meta name="description" content="Next.js App with Tailwind and 3D" />
+    <link rel="icon" href="/favicon.ico" type="image/x-icon" sizes="16x16" />
+    <script src="/_next/static/chunks/polyfills.js" nomodule=""></script>
+  </head>
+  <body class="__variable_1e4310 __variable_c3aa02 antialiased">
+    <main class="flex min-h-screen flex-col">
+      <style>
+        .navbar-glass {
+          background: linear-gradient(
+            135deg,
+            rgba(255, 255, 255, 0.18) 0%,
+            rgba(255, 255, 255, 0.06) 50%,
+            rgba(255, 255, 255, 0.12) 100%
+          );
+          backdrop-filter: blur(40px) saturate(180%) brightness(110%);
+          -webkit-backdrop-filter: blur(40px) saturate(180%) brightness(110%);
+          border: 1px solid rgba(255, 255, 255, 0.35);
+          border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+          border-radius: 9999px;
+          box-shadow:
+            0 8px 32px rgba(0, 0, 0, 0.12),
+            0 2px 8px rgba(0, 0, 0, 0.08),
+            inset 0 1px 0 rgba(255, 255, 255, 0.4),
+            inset 0 -1px 0 rgba(255, 255, 255, 0.1);
+          padding: 10px 10px 10px 24px;
+          min-width: 280px;
+          transition: all 0.3s ease;
+          position: relative;
+          overflow: hidden;
+        }
+
+        html:not(.dark) .navbar-glass {
+          background: linear-gradient(
+            135deg,
+            rgba(255, 255, 255, 0.55) 0%,
+            rgba(255, 255, 255, 0.25) 50%,
+            rgba(255, 255, 255, 0.45) 100%
+          );
+          border: 1px solid rgba(255, 255, 255, 0.7);
+          box-shadow:
+            0 8px 32px rgba(0, 0, 0, 0.08),
+            inset 0 1px 0 rgba(255, 255, 255, 0.9);
+        }
+
+        .navbar-glass:hover {
+          box-shadow:
+            0 8px 32px rgba(0, 0, 0, 0.12),
+            0 2px 8px rgba(0, 0, 0, 0.08),
+            inset 0 1px 0 rgba(255, 255, 255, 0.4),
+            inset 0 -1px 0 rgba(255, 255, 255, 0.1),
+            inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+        }
+
+        html:not(.dark) .navbar-glass:hover {
+          box-shadow:
+            0 8px 32px rgba(0, 0, 0, 0.08),
+            inset 0 1px 0 rgba(255, 255, 255, 0.9),
+            inset 0 0 0 1px rgba(255, 255, 255, 0.7);
+        }
+
+        .navbar-glow {
+          position: absolute;
+          inset: 0;
+          pointer-events: none;
+          opacity: 0;
+          transition: opacity 0.3s ease;
+          background: radial-gradient(
+            circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+            rgba(255, 255, 255, 0.15) 0%,
+            transparent 60%
+          );
+          border-radius: 9999px;
+        }
+
+        .navbar-glass:hover .navbar-glow {
+          opacity: 1;
+        }
+
+        .text-shimmer {
+          background: linear-gradient(
+            to right,
+            rgba(255, 255, 255, 0.9) 0%,
+            rgba(255, 255, 255, 0.9) 40%,
+            #ffffff 50%,
+            rgba(255, 255, 255, 0.9) 60%,
+            rgba(255, 255, 255, 0.9) 100%
+          );
+          background-size: 200% auto;
+          color: transparent;
+          -webkit-background-clip: text;
+          background-clip: text;
+          animation: text-shimmer-anim 3s linear infinite;
+        }
+
+        html:not(.dark) .text-shimmer {
+          background: linear-gradient(
+            to right,
+            rgba(0, 0, 0, 0.8) 0%,
+            rgba(0, 0, 0, 0.8) 40%,
+            #000000 50%,
+            rgba(0, 0, 0, 0.8) 60%,
+            rgba(0, 0, 0, 0.8) 100%
+          );
+          background-size: 200% auto;
+          color: transparent;
+          -webkit-background-clip: text;
+          background-clip: text;
+          animation: text-shimmer-anim 3s linear infinite;
+        }
+
+        @keyframes text-shimmer-anim {
+          to {
+            background-position: 200% center;
+          }
+        }
+
+        .order-button-wrapper {
+          border-radius: 9999px;
+          padding: 8px 20px;
+          font-size: 13px;
+          font-weight: 600;
+          color: white;
+          border: none;
+          position: relative;
+          overflow: hidden;
+          cursor: pointer;
+          transition: all 0.4s ease;
+          letter-spacing: 0.02em;
+          background: linear-gradient(
+            135deg,
+            #007aff 0%,
+            #5856d6 50%,
+            #af52de 100%
+          );
+          background-size: 200% 200%;
+        }
+
+        .order-button-wrapper::before {
+          content: "";
+          position: absolute;
+          top: -50%;
+          left: -75%;
+          width: 50%;
+          height: 200%;
+          background: linear-gradient(
+            90deg,
+            transparent,
+            rgba(255, 255, 255, 0.3),
+            transparent
+          );
+          transform: skewX(-20deg);
+          transition: left 0.6s ease;
+          pointer-events: none;
+        }
+
+        .order-button-wrapper:hover {
+          background-position: 100% 50%;
+          box-shadow:
+            0 0 20px rgba(88, 86, 214, 0.6),
+            0 0 40px rgba(88, 86, 214, 0.2);
+        }
+
+        .order-button-wrapper:hover::before {
+          left: 125%;
+        }
+
+        @keyframes subtle-pulse {
+          0%,
+          100% {
+            box-shadow: 0 0 8px rgba(88, 86, 214, 0.3);
+          }
+          50% {
+            box-shadow: 0 0 16px rgba(88, 86, 214, 0.6);
+          }
+        }
+
+        .navbar-glass:hover .order-button-pulse-wrapper {
+          animation: subtle-pulse 2s ease-in-out infinite;
+          border-radius: 9999px;
+        }
+      </style>
+      <div
+        class="fixed top-[20px] left-1/2 -translate-x-1/2 z-50 pointer-events-none w-fit"
+      ></div>
+      <div
+        class="w-full h-screen flex flex-col items-center justify-center bg-black text-white"
+      >
+        <div
+          class="w-12 h-12 border-4 border-white/20 border-t-white rounded-full animate-spin mb-4"
+        ></div>
+        <p class="text-sm text-white/50 animate-pulse">Loading Experience...</p>
+      </div>
+      <!--$!--><template
+        data-dgst="BAILOUT_TO_CLIENT_SIDE_RENDERING"
+        data-msg="Bail out to client-side rendering: next/dynamic"
+        data-stck="
+    at BailoutToCSR (webpack-internal:///(ssr)/./node_modules/next/dist/shared/lib/lazy-dynamic/dynamic-bailout-to-csr.js:13:11)
+    at Lazy
+    at Suspense
+    at main
+    at InnerLayoutRouter (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/layout-router.js:242:11)
+    at RedirectErrorBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/redirect-boundary.js:73:9)
+    at RedirectBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/redirect-boundary.js:81:11)
+    at NotFoundErrorBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/not-found-boundary.js:76:9)
+    at NotFoundBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/not-found-boundary.js:84:11)
+    at LoadingBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/layout-router.js:347:11)
+    at ErrorBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/error-boundary.js:158:11)
+    at InnerScrollAndFocusHandler (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/layout-router.js:153:9)
+    at ScrollAndFocusHandler (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/layout-router.js:228:11)
+    at RenderFromTemplateContext (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/render-from-template-context.js:16:44)
+    at Lazy
+    at OuterLayoutRouter (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/layout-router.js:367:11)
+    at Lazy
+    at ThemeProvider (webpack-internal:///(ssr)/./src/context/ThemeContext.tsx:13:26)
+    at Lazy
+    at body
+    at html
+    at RedirectErrorBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/redirect-boundary.js:73:9)
+    at RedirectBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/redirect-boundary.js:81:11)
+    at ReactDevOverlay (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/react-dev-overlay/app/ReactDevOverlay.js:87:9)
+    at HotReload (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/react-dev-overlay/app/hot-reloader-client.js:322:11)
+    at Router (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/app-router.js:202:11)
+    at ErrorBoundaryHandler (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/error-boundary.js:112:9)
+    at ErrorBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/error-boundary.js:158:11)
+    at AppRouter (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/app-router.js:564:13)
+    at Lazy
+    at r3 (C:\Users\nagam\.antigravity\i-phone-2\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:39:18890)
+    at r3 (C:\Users\nagam\.antigravity\i-phone-2\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:39:18890)
+    at ServerInsertedHTMLProvider (C:\Users\nagam\.antigravity\i-phone-2\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:39:24328)"
+      ></template>
+      <div
+        class="w-full h-[60vh] md:h-screen flex items-center justify-center bg-[#f5f5f7] dark:bg-black text-black dark:text-white"
+      >
+        Loading 3D Model...
+      </div>
+      <!--/$-->
+      <section
+        class="w-full bg-[#f5f5f7] dark:bg-[#000000] text-black dark:text-white pt-24 pb-8 px-6 md:px-12 flex flex-col items-center"
+      >
+        <div class="w-full max-w-6xl flex flex-col">
+          <div class="mb-12">
+            <h2 class="text-3xl md:text-5xl font-bold text-center mb-12">
+              iPhone 17. The full picture.
+            </h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+              <div
+                class="bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 rounded-2xl p-6 flex flex-col justify-center"
+              >
+                <h3 class="text-2xl pt-2 font-bold mb-1">A19 Chip</h3>
+                <p class="text-sm pb-2 text-black/50 dark:text-white/60">
+                  6-core CPU · 5-core GPU · Neural Accelerators
+                </p>
+              </div>
+              <div
+                class="bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 rounded-2xl p-6 flex flex-col justify-center"
+              >
+                <h3 class="text-2xl pt-2 font-bold mb-1">48MP Camera</h3>
+                <p class="text-sm pb-2 text-black/50 dark:text-white/60">
+                  Dual Fusion system · 18MP Center Stage front camera
+                </p>
+              </div>
+              <div
+                class="bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 rounded-2xl p-6 flex flex-col justify-center"
+              >
+                <h3 class="text-2xl pt-2 font-bold mb-1">30 Hours</h3>
+                <p class="text-sm pb-2 text-black/50 dark:text-white/60">
+                  Video playback battery life · 50% charge in 20 min
+                </p>
+              </div>
+              <div
+                class="bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 rounded-2xl p-6 flex flex-col justify-center"
+              >
+                <h3 class="text-2xl pt-2 font-bold mb-1">₹82,900</h3>
+                <p class="text-sm pb-2 text-black/50 dark:text-white/60">
+                  Starting price · 256GB–512GB storage options
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="mt-8 mb-20 flex flex-col items-center">
+            <h2 class="text-2xl md:text-4xl font-bold text-center mb-12">
+              Six stunning finishes.
+            </h2>
+            <div
+              class="w-full grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6 md:gap-4 justify-items-center"
+            >
+              <div
+                class="flex flex-col items-center gap-4 group w-full cursor-pointer relative"
+              >
+                <div
+                  class="relative w-full max-w-[160px] aspect-[1/2.1] drop-shadow-xl overflow-visible rounded-2xl flex justify-center"
+                >
+                  <div
+                    class="absolute -bottom-2 left-1/2 -translate-x-1/2 w-[70%] h-[20px] blur-xl rounded-full transition-opacity duration-300 opacity-0 group-hover:opacity-100 z-0"
+                    style="background-color: rgba(100, 100, 100, 0.3)"
+                  ></div>
+                  <img
+                    alt="Black iPhone 17"
+                    loading="lazy"
+                    decoding="async"
+                    data-nimg="fill"
+                    class="object-contain transition-transform duration-300 group-hover:scale-105 z-10"
+                    style="
+                      position: absolute;
+                      height: 100%;
+                      width: 100%;
+                      left: 0;
+                      top: 0;
+                      right: 0;
+                      bottom: 0;
+                      color: transparent;
+                    "
+                    src="/different-colors/black_Iphone-17.png"
+                  />
+                  <div
+                    class="absolute bottom-2 left-1/2 -translate-x-1/2 bg-white/90 dark:bg-black/80 text-black dark:text-white rounded-full px-3 py-1 text-xs font-medium opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-250 ease-in-out z-20 whitespace-nowrap shadow-lg"
+                  >
+                    Order in
+                    <!-- -->Black
+                  </div>
+                </div>
+                <span class="text-sm text-center font-medium mt-2">Black</span>
+              </div>
+              <div
+                class="flex flex-col items-center gap-4 group w-full cursor-pointer relative"
+              >
+                <div
+                  class="relative w-full max-w-[160px] aspect-[1/2.1] drop-shadow-xl overflow-visible rounded-2xl flex justify-center"
+                >
+                  <div
+                    class="absolute -bottom-2 left-1/2 -translate-x-1/2 w-[70%] h-[20px] blur-xl rounded-full transition-opacity duration-300 opacity-0 group-hover:opacity-100 z-0"
+                    style="background-color: rgba(142, 142, 147, 0.3)"
+                  ></div>
+                  <img
+                    alt="Gray iPhone 17"
+                    loading="lazy"
+                    decoding="async"
+                    data-nimg="fill"
+                    class="object-contain transition-transform duration-300 group-hover:scale-105 z-10"
+                    style="
+                      position: absolute;
+                      height: 100%;
+                      width: 100%;
+                      left: 0;
+                      top: 0;
+                      right: 0;
+                      bottom: 0;
+                      color: transparent;
+                    "
+                    src="/different-colors/gray_Iphone-17.png"
+                  />
+                  <div
+                    class="absolute bottom-2 left-1/2 -translate-x-1/2 bg-white/90 dark:bg-black/80 text-black dark:text-white rounded-full px-3 py-1 text-xs font-medium opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-250 ease-in-out z-20 whitespace-nowrap shadow-lg"
+                  >
+                    Order in
+                    <!-- -->Gray
+                  </div>
+                </div>
+                <span class="text-sm text-center font-medium mt-2">Gray</span>
+              </div>
+              <div
+                class="flex flex-col items-center gap-4 group w-full cursor-pointer relative"
+              >
+                <div
+                  class="relative w-full max-w-[160px] aspect-[1/2.1] drop-shadow-xl overflow-visible rounded-2xl flex justify-center"
+                >
+                  <div
+                    class="absolute -bottom-2 left-1/2 -translate-x-1/2 w-[70%] h-[20px] blur-xl rounded-full transition-opacity duration-300 opacity-0 group-hover:opacity-100 z-0"
+                    style="background-color: rgba(52, 199, 89, 0.3)"
+                  ></div>
+                  <img
+                    alt="Green iPhone 17"
+                    loading="lazy"
+                    decoding="async"
+                    data-nimg="fill"
+                    class="object-contain transition-transform duration-300 group-hover:scale-105 z-10"
+                    style="
+                      position: absolute;
+                      height: 100%;
+                      width: 100%;
+                      left: 0;
+                      top: 0;
+                      right: 0;
+                      bottom: 0;
+                      color: transparent;
+                    "
+                    src="/different-colors/green_Iphone-17.png"
+                  />
+                  <div
+                    class="absolute bottom-2 left-1/2 -translate-x-1/2 bg-white/90 dark:bg-black/80 text-black dark:text-white rounded-full px-3 py-1 text-xs font-medium opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-250 ease-in-out z-20 whitespace-nowrap shadow-lg"
+                  >
+                    Order in
+                    <!-- -->Green
+                  </div>
+                </div>
+                <span class="text-sm text-center font-medium mt-2">Green</span>
+              </div>
+              <div
+                class="flex flex-col items-center gap-4 group w-full cursor-pointer relative"
+              >
+                <div
+                  class="relative w-full max-w-[160px] aspect-[1/2.1] drop-shadow-xl overflow-visible rounded-2xl flex justify-center"
+                >
+                  <div
+                    class="absolute -bottom-2 left-1/2 -translate-x-1/2 w-[70%] h-[20px] blur-xl rounded-full transition-opacity duration-300 opacity-0 group-hover:opacity-100 z-0"
+                    style="background-color: rgba(175, 82, 222, 0.3)"
+                  ></div>
+                  <img
+                    alt="Purple iPhone 17"
+                    loading="lazy"
+                    decoding="async"
+                    data-nimg="fill"
+                    class="object-contain transition-transform duration-300 group-hover:scale-105 z-10"
+                    style="
+                      position: absolute;
+                      height: 100%;
+                      width: 100%;
+                      left: 0;
+                      top: 0;
+                      right: 0;
+                      bottom: 0;
+                      color: transparent;
+                    "
+                    src="/different-colors/purple_Iphone-17.png"
+                  />
+                  <div
+                    class="absolute bottom-2 left-1/2 -translate-x-1/2 bg-white/90 dark:bg-black/80 text-black dark:text-white rounded-full px-3 py-1 text-xs font-medium opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-250 ease-in-out z-20 whitespace-nowrap shadow-lg"
+                  >
+                    Order in
+                    <!-- -->Purple
+                  </div>
+                </div>
+                <span class="text-sm text-center font-medium mt-2">Purple</span>
+              </div>
+              <div
+                class="flex flex-col items-center gap-4 group w-full cursor-pointer relative"
+              >
+                <div
+                  class="relative w-full max-w-[160px] aspect-[1/2.1] drop-shadow-xl overflow-visible rounded-2xl flex justify-center"
+                >
+                  <div
+                    class="absolute -bottom-2 left-1/2 -translate-x-1/2 w-[70%] h-[20px] blur-xl rounded-full transition-opacity duration-300 opacity-0 group-hover:opacity-100 z-0"
+                    style="background-color: rgba(50, 173, 230, 0.3)"
+                  ></div>
+                  <img
+                    alt="Sky Blue iPhone 17"
+                    loading="lazy"
+                    decoding="async"
+                    data-nimg="fill"
+                    class="object-contain transition-transform duration-300 group-hover:scale-105 z-10"
+                    style="
+                      position: absolute;
+                      height: 100%;
+                      width: 100%;
+                      left: 0;
+                      top: 0;
+                      right: 0;
+                      bottom: 0;
+                      color: transparent;
+                    "
+                    src="/different-colors/sky_blue_Iphone-17.png"
+                  />
+                  <div
+                    class="absolute bottom-2 left-1/2 -translate-x-1/2 bg-white/90 dark:bg-black/80 text-black dark:text-white rounded-full px-3 py-1 text-xs font-medium opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-250 ease-in-out z-20 whitespace-nowrap shadow-lg"
+                  >
+                    Order in
+                    <!-- -->Sky Blue
+                  </div>
+                </div>
+                <span class="text-sm text-center font-medium mt-2"
+                  >Sky Blue</span
+                >
+              </div>
+              <div
+                class="flex flex-col items-center gap-4 group w-full cursor-pointer relative"
+              >
+                <div
+                  class="relative w-full max-w-[160px] aspect-[1/2.1] drop-shadow-xl overflow-visible rounded-2xl flex justify-center"
+                >
+                  <div
+                    class="absolute -bottom-2 left-1/2 -translate-x-1/2 w-[70%] h-[20px] blur-xl rounded-full transition-opacity duration-300 opacity-0 group-hover:opacity-100 z-0"
+                    style="background-color: rgba(200, 200, 200, 0.3)"
+                  ></div>
+                  <img
+                    alt="White iPhone 17"
+                    loading="lazy"
+                    decoding="async"
+                    data-nimg="fill"
+                    class="object-contain transition-transform duration-300 group-hover:scale-105 z-10"
+                    style="
+                      position: absolute;
+                      height: 100%;
+                      width: 100%;
+                      left: 0;
+                      top: 0;
+                      right: 0;
+                      bottom: 0;
+                      color: transparent;
+                    "
+                    src="/different-colors/white_Iphone-17.png"
+                  />
+                  <div
+                    class="absolute bottom-2 left-1/2 -translate-x-1/2 bg-white/90 dark:bg-black/80 text-black dark:text-white rounded-full px-3 py-1 text-xs font-medium opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-250 ease-in-out z-20 whitespace-nowrap shadow-lg"
+                  >
+                    Order in
+                    <!-- -->White
+                  </div>
+                </div>
+                <span class="text-sm text-center font-medium mt-2">White</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div
+          class="w-full border-t border-black/10 dark:border-white/10 pt-6 mt-8"
+        >
+          <p class="text-xs text-center text-black/30 dark:text-white/30">
+            iPhone 17 · Apple Inc. · Concept Landing Page
+          </p>
+        </div>
+      </section>
+    </main>
+    <script
+      src="/_next/static/chunks/webpack.js?v=1773574344556"
+      async=""
+    ></script>
+    <script>
+      (self.__next_f = self.__next_f || []).push([0]);
+      self.__next_f.push([2, null]);
+    </script>
+    <script>
+      self.__next_f.push([
+        1,
+        '1:HL["/_next/static/css/app/layout.css?v=1773574344556","style"]\n0:D{"name":"r4","env":"Server"}\n',
+      ]);
+    </script>
+    <script>
+      self.__next_f.push([
+        1,
+        '2:I["(app-pages-browser)/./node_modules/next/dist/client/components/app-router.js",["app-pages-internals","static/chunks/app-pages-internals.js"],""]\n5:I["(app-pages-browser)/./src/components/ScrollProgress.tsx",["app/page","static/chunks/app/page.js"],"default"]\n6:I["(app-pages-browser)/./src/components/Navbar.tsx",["app/page","static/chunks/app/page.js"],"default"]\n7:I["(app-pages-browser)/./src/components/HeroSection.tsx",["app/page","static/chunks/app/page.js"],"default"]\n9:"$Sreact.suspense"\nb:I["(app-pages-browser)/./node_modules/next/dist/shared/lib/lazy-dynamic/dynamic-bailout-to-csr.js",["app/page","static/chunks/app/page.js"],"BailoutToCSR"]\nd:I["(app-pages-browser)/./src/components/FooterSection.tsx",["app/page","static/chunks/app/page.js"],"default"]\nf:I["(app-pages-browser)/./src/context/ThemeContext.tsx",["app/layout","static/chunks/app/layout.js"],"ThemeProvider"]\n10:I["(app-pages-browser)/./src/components/ThemeToggle.tsx",["app/layout","static/chunks/app/layout.js"],"default"]\n11:I["(app-pages-browser)/./node_modules/next/dist/client/components/layout-router.js",["app-pages-internals","static/chunks/app-pages-internals.js"],""]\n12:I["(app-pages-browser)/./node_modules/next/dist/client/components/render-from-template-context.js",["app-pages-internals","static/chunks/app-pages-internals.js"],""]\n16:I["(app-pages-browser)/./node_modules/next/dist/client/components/error-boundary.js",["app-pages-internals","static/chunks/app-pages-internals.js"],""]\n3:D{"name":"","env":"Server"}\n4:D{"name":"Home","env":"Server"}\n8:D{"name":"LoadableComponent","env":"Server"}\na:D{"name":"loading","env":"Server"}\na:["$","div",null,{"className":"w-full h-[60vh] md:h-screen flex items-center justify-center bg-[#f5f5f7] dark:bg-black text-black dark:text-white","children":"Loading 3D Model..."}]\n8:["$","$9",null,{"fallback":"$a","children":["$","$Lb",null,{"reason":"next/dynamic","children":"$Lc"}]}]\n4:["$","main",null,{"className":"flex min-h-screen flex-col","children":[["$","$L5",null,{}],["$","$L6",null,{}],["$","$L7",',
+      ]);
+    </script>
+    <script>
+      self.__next_f.push([
+        1,
+        'null,{}],"$8",["$","$Ld",null,{}]]}]\ne:D{"name":"RootLayout","env":"Server"}\n13:D{"name":"NotFound","env":"Server"}\n13:[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\\"Segoe UI\\",Roboto,Helvetica,Arial,sans-serif,\\"Apple Color Emoji\\",\\"Segoe UI Emoji\\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":"404"}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]]\ne:["$","html",null,{"lang":"en","className":"dark","suppressHydrationWarning":true,"children":["$","body",null,{"className":"__variable_1e4310 __variable_c3aa02 antialiased","suppressHydrationWarning":true,"children":["$","$Lf",null,{"children":[["$","$L10",null,{}],["$","$L11",null,{"parallelRouterKey":"children","segmentPath":["children"],"error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L12",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$13","notFoundStyles":[]}]]}]}]}]\n14:D{"name":"r0","env":"Server"}\n14:null\n15:D{"name":"","env":"Server"}\n17:[]\n0:["$","$L2",null,{"buildId":"development","assetPrefix":"","urlParts":["",""],"initialTree":["",{"children":["__PAGE__",{}]},"$undefined","$undefined",true],"initialSeedData":["",{"children":["__PAGE__",{},[["$L3',
+      ]);
+    </script>
+    <script>
+      self.__next_f.push([
+        1,
+        '","$4",null],null],null]},[[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/app/layout.css?v=1773574344556","precedence":"next_static/css/app/layout.css","crossOrigin":"$undefined"}]],"$e"],null],null],"couldBeIntercepted":false,"initialHead":["$14","$L15"],"globalErrorComponent":"$16","missingSlots":"$W17"}]\n',
+      ]);
+    </script>
+    <script>
+      self.__next_f.push([
+        1,
+        '18:I["(app-pages-browser)/./src/components/ModelSection.tsx",["app/page","static/chunks/app/page.js"],"default"]\nc:["$","$L18",null,{}]\n15:[["$","meta","0",{"name":"viewport","content":"width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"}],["$","meta","1",{"charSet":"utf-8"}],["$","title","2",{"children":"I-PHONE Project"}],["$","meta","3",{"name":"description","content":"Next.js App with Tailwind and 3D"}],["$","link","4",{"rel":"icon","href":"/favicon.ico","type":"image/x-icon","sizes":"16x16"}]]\n3:null\n',
+      ]);
+    </script>
+  </body>
+</html>
